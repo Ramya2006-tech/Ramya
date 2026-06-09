@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramya | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --ivory:  #F5F0E8;
+      --rose:   #E8637A;
+      --gold:   #C9A84C;
+      --mid:    #1E3050;
+      --muted:  #7A8FA6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6vw;
+      z-index: 100;
+      background: transparent;
+      transition: background .4s;
+    }
+    nav.scrolled { background: rgba(13,27,42,.92); backdrop-filter: blur(12px); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ivory);
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .75;
+      transition: opacity .25s, color .25s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--rose); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(232,99,122,.12) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .hero-eyebrow {
+      font-size: .8rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp .7s .2s forwards;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      line-height: 1.05;
+      color: var(--ivory);
+      opacity: 0;
+      animation: fadeUp .7s .4s forwards;
+    }
+    .hero-name span { color: var(--rose); font-style: italic; }
+    .hero-accent-line {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.6rem 0;
+      border-radius: 2px;
+      opacity: 0;
+      animation: fadeUp .7s .6s forwards;
+    }
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 400px;
+      opacity: 0;
+      animation: fadeUp .7s .8s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; margin-top: 2.4rem;
+      opacity: 0;
+      animation: fadeUp .7s 1s forwards;
+    }
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      padding: .8rem 2rem;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: #d44d63; transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ivory);
+      padding: .8rem 2rem;
+      border: 1.5px solid rgba(245,240,232,.3);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Hero Visual */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      animation: fadeIn 1s .9s forwards;
+    }
+    .avatar-ring {
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 2px solid rgba(232,99,122,.3);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .avatar-ring::before {
+      content: '';
+      position: absolute; inset: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.25);
+    }
+    .avatar-inner {
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mid) 0%, rgba(232,99,122,.25) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--rose);
+      font-style: italic;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .orbit {
+      position: absolute;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--mid);
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+    .orbit-1 { top: 10px; right: 30px; animation: orbitFloat 4s ease-in-out infinite; }
+    .orbit-2 { bottom: 30px; left: 10px; animation: orbitFloat 4s ease-in-out 1.3s infinite; }
+    .orbit-3 { top: 50%; right: -10px; animation: orbitFloat 4s ease-in-out 2.6s infinite; }
+
+    @keyframes orbitFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 6vw; }
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 50px; height: 2px;
+      background: var(--gold);
+      margin: 1rem 0 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-body {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,.75);
+      line-height: 1.85;
+    }
+    .about-body p + p { margin-top: 1.2rem; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: rgba(13,27,42,.6);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills {}
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-card {
+      background: var(--mid);
+      border: 1px solid rgba(245,240,232,.08);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .skill-card:hover { border-color: var(--rose); transform: translateY(-4px); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+    .skill-name {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: .4rem;
+    }
+    .skill-bar-bg {
+      height: 3px;
+      background: rgba(245,240,232,.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      border-radius: 2px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--mid); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .project-card {
+      background: var(--navy);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(245,240,232,.07);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .project-thumb {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .p1 { background: linear-gradient(135deg, #1a0a2e, #3b0764); }
+    .p2 { background: linear-gradient(135deg, #0a2e1a, #064b29); }
+    .p3 { background: linear-gradient(135deg, #2e1a0a, #4b2906); }
+    .project-body { padding: 1.4rem 1.6rem 1.8rem; }
+    .project-tag {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+    }
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin: .4rem 0 .7rem;
+    }
+    .project-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .project-links {
+      display: flex; gap: .8rem; margin-top: 1.2rem;
+    }
+    .plink {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold);
+      border-bottom: 1px solid rgba(201,168,76,.35);
+      padding-bottom: 1px;
+      transition: color .2s, border-color .2s;
+    }
+    .plink:hover { color: var(--ivory); border-color: var(--ivory); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      justify-content: center; margin-top: 2rem;
+    }
+    .clink {
+      display: flex; align-items: center; gap: .5rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    .clink:hover { color: var(--rose); }
+    .clink-icon { font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem 6vw;
+      border-top: 1px solid rgba(245,240,232,.07);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    footer span { color: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Ramya.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Welcome to my portfolio</p>
+        <h1 class="hero-name">Hi, I'm<br/><span>Ramya</span></h1>
+        <div class="hero-accent-line"></div>
+        <p class="hero-tagline">A passionate UI/UX Designer & Frontend Developer crafting beautiful digital experiences that people love to use.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-ghost">Let's Talk</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-ring">
+          <div class="avatar-inner">R</div>
+          <div class="orbit orbit-1">UI</div>
+          <div class="orbit orbit-2">UX</div>
+          <div class="orbit orbit-3">Dev</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Designing with<br/>purpose & passion</h2>
+        <div class="divider"></div>
+        <div class="about-body">
+          <p>I'm Ramya, a creative designer and developer based in India with a deep love for building interfaces that feel intuitive and delightful. I believe great design is invisible — it just works.</p>
+          <p>I work at the intersection of visual design and front-end development, bringing wireframes to life with clean HTML, CSS, and JavaScript. Every pixel has a reason, every interaction has intent.</p>
+          <p>When I'm not designing, you'll find me sketching ideas in my notebook, exploring design systems, or learning the latest in web technologies.</p>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">Projects Done</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">15+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">5★</span>
+          <span class="stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Skills & Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">UI Design</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:92%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💡</div>
+        <div class="skill-name">UX Research</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML & CSS</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🖌️</div>
+        <div class="skill-name">Figma</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Responsive Design</div>
+        <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Recent Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb p1">🛍️</div>
+        <div class="project-body">
+          <span class="project-tag">UI/UX · E-commerce</span>
+          <h3 class="project-name">ShopEase App</h3>
+          <p class="project-desc">A modern e-commerce mobile app design with seamless checkout flow and personalized recommendations.</p>
+          <div class="project-links">
+            <a href="#" class="plink">Case Study →</a>
+            <a href="#" class="plink">Figma →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb p2">🌿</div>
+        <div class="project-body">
+          <span class="project-tag">Web Design · Branding</span>
+          <h3 class="project-name">GreenLife Website</h3>
+          <p class="project-desc">Brand identity and website design for a sustainable lifestyle brand — clean, earthy, and conversion-focused.</p>
+          <div class="project-links">
+            <a href="#" class="plink">Live Site →</a>
+            <a href="#" class="plink">GitHub →</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb p3">📊</div>
+        <div class="project-body">
+          <span class="project-tag">Dashboard · Frontend</span>
+          <h3 class="project-name">Analytics Dashboard</h3>
+          <p class="project-desc">A data-rich analytics dashboard built with HTML, CSS, and JavaScript — clear hierarchy, fast insights.</p>
+          <div class="project-links">
+            <a href="#" class="plink">Live Demo →</a>
+            <a href="#" class="plink">GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Work Together</h2>
+      <div class="divider" style="margin: 1rem auto 2rem;"></div>
+      <p>Have a project in mind or just want to say hello? I'd love to hear from you. Drop me a message and I'll get back to you within 24 hours.</p>
+      <a href="mailto:ramya@example.com" class="btn-primary" style="display:inline-block;">Say Hello 👋</a>
+      <div class="contact-links">
+        <a href="#" class="clink"><span class="clink-icon">💼</span> LinkedIn</a>
+        <a href="#" class="clink"><span class="clink-icon">🐙</span> GitHub</a>
+        <a href="#" class="clink"><span class="clink-icon">🎨</span> Dribbble</a>
+        <a href="#" class="clink"><span class="clink-icon">📸</span> Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed & built with <span>♥</span> by Ramya &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll-reveal for cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.skill-card, .project-card, .stat-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
